@@ -4,12 +4,15 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <fcntl.h>
+#include <stddef.h>
 #include <string.h>
 #include <unistd.h>
 #include <sys/stat.h>
 
 
 #define BUFFER 1024
+#define INSTRUCTION_SIZE 2
+
 
 /**
  * struct stack_s - doubly linked list representation of a stack (or queue)
@@ -50,7 +53,23 @@ typedef struct instruction_s {
 
 typedef struct data_s {
 	char **lines;
-	int line_counts;
+	int lines_count;
 } data_t;
+
+typedef struct info {
+	char *opcode;
+	char *value;
+	unsigned int line_number;
+
+
+} info_t;
+
+
+void _error(char *msg, char *arg);
+data_t _extract_lines(char *buffer);
+info_t *_extract_instructions(data_t *d);
+
+void _pall(stack_t **stack, unsigned int line_number);
+void _push(stack_t **stack, unsigned int line_number);
 
 #endif 
